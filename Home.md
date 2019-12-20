@@ -6,7 +6,7 @@ This wiki aims at presenting some tutorials that are helpful to implement the Ke
 
 The following tutorials deal with the implementation of Ker-ONE in the Zedboard from Digilent.
 
-1. build the hardware architecture that is required to run Ker-one.
+1. build the hardware architecture that is required to run Ker-one. This tutorial presents a basic implementation that makes it possible to run Ker-One very fast
 
 
 
