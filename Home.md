@@ -16,6 +16,6 @@ The following tutorials deal with the implementation of Ker-ONE in the Zedboard 
 
 [[Compiling Ker-ONE ]]
 
-[[Running/Debuggin Ker-ONE ?]]
+[[Running/Debugging Ker-ONE ?]]
 
 [[Porting an application on top of Ker-ONE]]
