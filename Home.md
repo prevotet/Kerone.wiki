@@ -8,6 +8,6 @@ The following tutorials deal with the implementation of Ker-ONE in the Zedboard 
 
 1. build the hardware architecture that is required to run Ker-one. This tutorial presents a basic implementation that makes it possible to run Ker-One very fast
 
-[Basic Hardware Example for Ker-ONE implementation on the Zedboard](toto)
+[Basic Hardware Example for Ker-ONE implementation on the Zedboard](Basic Hardware Example for Ker-ONE implementation on the Zedboard)
 
 
