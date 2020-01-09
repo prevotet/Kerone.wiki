@@ -10,4 +10,4 @@ The following tutorials deal with the implementation of Ker-ONE in the Zedboard 
 
 [[Basic Hardware Example for Ker-ONE implementation on the Zedboard]]
 
-
+[[Hardware Example with Partial Reconfiguration]]
