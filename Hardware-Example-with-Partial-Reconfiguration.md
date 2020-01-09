@@ -77,9 +77,12 @@ Press the '+' button to add respository and find the 'solution1' and click OK:
 
 ![PR18_2](https://user-images.githubusercontent.com/2922836/72068009-5e0c0600-32e4-11ea-8e5c-fc231d9a23a5.png)
 
+Add the adder IP to the block design. From the Add IP dialog search for "add", you will see the adder IP you just added, then select 'Add' and add it to the design:
+
 ![PR19](https://user-images.githubusercontent.com/2922836/72068010-5ea49c80-32e4-11ea-8e3b-76b46e1d97c7.png)
 
-Add the adder IP to the block design. From the Add IP dialog search for "add", you will see the adder IP you just added, then select 'Add' and add it to the design:
+![PR20](https://user-images.githubusercontent.com/2922836/72068011-5ea49c80-32e4-11ea-8d7e-d9944fc772d4.png)
+
 
 
 
