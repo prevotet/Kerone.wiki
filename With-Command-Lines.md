@@ -8,10 +8,11 @@ in a dedicated folder, type
 
     git clone https://github.com/prevotet/Kerone.git
 
+# Compilation of the kernel part
+
 In the Kerone folder, type
     
     cd kernel
-
     make
 
 
