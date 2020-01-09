@@ -37,7 +37,7 @@ Now that the Zynq block is properly configured it's time to add the AXI-DMA. The
 
 Add three AXI-DMA to the block design. From the Add IP dialog search for "AXI DMA", select 'AXI Direct Memory Access' and add it to the design:
 
-![image](/uploads/a059805b52a51016c9bccab23a6423f2/image.png)
+![PR11](https://user-images.githubusercontent.com/2922836/72067935-43399180-32e4-11ea-98b6-1298ec318dac.png)
 
 Double click to view all of the settings within AXI-DMA:
 
@@ -45,23 +45,23 @@ Double click to view all of the settings within AXI-DMA:
 
 Uncheck the 'Enable Scatter Gather Engine' and 'Enable Write Channel'. The AXI4 memory-mapped to stream (MM2S) channel supports an AXI Control stream for sending user application data to the target IP.
 
-![image](/uploads/304f16cfa3182af55c7257b7988db5db/image.png)
+![PR12](https://user-images.githubusercontent.com/2922836/72068000-5cdad900-32e4-11ea-9fba-032e469f88f6.png)
 
 In Block Properties change its name to dma_in1:
 
-![image](/uploads/1e69077ec696b693e7eb7906d18e7a6c/image.png)
+![PR13](https://user-images.githubusercontent.com/2922836/72068002-5d736f80-32e4-11ea-9fae-3f01ce3f9286.png)
 
 Do the same thing for another AXI_DMA and change its name to dma_in2:
 
-![image](/uploads/a347bef7a1033ddf630390a252bef13e/image.png)
+![PR14](https://user-images.githubusercontent.com/2922836/72068004-5d736f80-32e4-11ea-9882-f19f395355a5.png)
 
 Add a new AXI DMA named dma_in3 according to the following parameters. For the AXI stream to memory-mapped (S2MM)  channel, an AXI Status stream is provided for receiving user application data from the target IP.
 
-![image](/uploads/b47a9b25437a85344e3ea22206d30500/image.png)
+![PR15](https://user-images.githubusercontent.com/2922836/72068005-5d736f80-32e4-11ea-86d4-938d636a4bef.png)
 
 Click OK in the "Re-customize IP" dialog:
 
-![image](/uploads/da9a55ddbc9eb53b041a3e189d851a38/image.png)
+![PR16](https://user-images.githubusercontent.com/2922836/72068006-5d736f80-32e4-11ea-8aa9-c66cacbefed5.png)
 
 # Add an Adder IP
 
@@ -71,17 +71,17 @@ Now that the AXI-DMAs are properly configured, it's time to add an adder IP. If 
 
 Now that you can add the adder to your design. You will see Settings item in the Flow Navigator on the left side of the window. A pop-up will show and find the IP tree item, expand it, and select 'Respository':
 
-![image](/uploads/447d2a1ff50137adb957cbebbdd5866f/image.png)
+![PR17](https://user-images.githubusercontent.com/2922836/72068007-5e0c0600-32e4-11ea-94f4-147e259482c0.png)
 
 Press the '+' button to add respository and find the 'solution1' and click OK:
 
-![image](/uploads/97281a32eaf1f33909a0a0eb7bf0b2fd/image.png)
+![PR18](https://user-images.githubusercontent.com/2922836/72068008-5e0c0600-32e4-11ea-8458-7bffe44da195.png)
 
 Add the adder IP to the block design. From the Add IP dialog search for "add", you will see the adder IP you just added, then select 'Add' and add it to the design:
 
-![image](/uploads/ce667bcaeaf5fc953dcbd9652de4f4b2/image.png)
+![PR18_2](https://user-images.githubusercontent.com/2922836/72068009-5e0c0600-32e4-11ea-8e5c-fc231d9a23a5.png)
 
-![image](/uploads/f1608b6c902c3876b644397fa7bea98a/image.png)
+![PR19](https://user-images.githubusercontent.com/2922836/72068010-5ea49c80-32e4-11ea-8e3b-76b46e1d97c7.png)
 
 # Connect AXI DMA and the Adder IP
 
