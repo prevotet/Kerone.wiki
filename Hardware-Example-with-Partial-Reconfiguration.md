@@ -187,12 +187,11 @@ In the Tcl Console:
 
 set_property HD.RECONFIGURABLE 1 [get_cells design_1_i/sub_0] 
 ![PR29](https://user-images.githubusercontent.com/2922836/72068033-65cbaa80-32e4-11ea-92b6-051ebd33a459.png)
-![PR30](https://user-images.githubusercontent.com/2922836/72068034-66644100-32e4-11ea-801f-e4ab576f1fda.png)
-![PR31](https://user-images.githubusercontent.com/2922836/72068041-6bc18b80-32e4-11ea-9109-afbb217002be.png)
 
 Observe whether “don't touch” property is set for the cell
 
-![PR32](https://user-images.githubusercontent.com/2922836/72068043-6bc18b80-32e4-11ea-91c8-0a9a85dcced3.png)
+![PR30](https://user-images.githubusercontent.com/2922836/72068034-66644100-32e4-11ea-801f-e4ab576f1fda.png)
+
 
 Now we are going to draw a pblock for the partition: we first create a floorplan to define the regions that will be partially reconfigured.
 
@@ -202,15 +201,16 @@ The General tab of the Pblock Properties pane can be used to add these if needed
 
 In the pblock Properties pane, select the checkbox for RESET_AFTER_RECONFIG. And enable snapping_mode to select on( automatically adjusts edges to align with legal boundaries).
 
-![PR33](https://user-images.githubusercontent.com/2922836/72068044-6c5a2200-32e4-11ea-9622-01b043d9edf1.png)
+![PR31](https://user-images.githubusercontent.com/2922836/72068041-6bc18b80-32e4-11ea-9109-afbb217002be.png)
+
 
 Run DRC check for reconfigurable partitions (since 2017.1 enable reconfiguration in the tools section and click convert) 
 
 Tools > Report > Report DRC. Uncheck All Rules and then check Partial Reconfiguration to focus this report strictly on PR DRCs.
 
-![PR34](https://user-images.githubusercontent.com/2922836/72068045-6c5a2200-32e4-11ea-921f-3ccf255e5fa8.png)
-!
-[PR35](https://user-images.githubusercontent.com/2922836/72068046-6cf2b880-32e4-11ea-83f7-e16196d1fe8b.png)
+![PR32](https://user-images.githubusercontent.com/2922836/72068043-6bc18b80-32e4-11ea-91c8-0a9a85dcced3.png)
+![PR33](https://user-images.githubusercontent.com/2922836/72068044-6c5a2200-32e4-11ea-9622-01b043d9edf1.png)
+
 
 Optimize, place, and route the design by issuing the following commands (a):
 
@@ -222,7 +222,8 @@ place_design
 
 route_design
 
-![PR36](https://user-images.githubusercontent.com/2922836/72068047-6cf2b880-32e4-11ea-948f-cbef20f3d687.png)
+![PR34](https://user-images.githubusercontent.com/2922836/72068045-6c5a2200-32e4-11ea-921f-3ccf255e5fa8.png)
+
 
 Save checkpoint for the current module inserted using command (write_checkpoint  \<path_to_file>)
 
@@ -243,8 +244,8 @@ Lock the design by :
 In the Tcl Console:
 
 lock_design -level routing
+![PR35](https://user-images.githubusercontent.com/2922836/72068046-6cf2b880-32e4-11ea-83f7-e16196d1fe8b.png)
 
-![PR37](https://user-images.githubusercontent.com/2922836/72068048-6d8b4f00-32e4-11ea-95c1-711547ec2fe4.png)
 
 Save new checkpoint:
 
@@ -268,16 +269,16 @@ a. read_checkpoint -cell design_1_i/sub_0 add.dcp
 
 b. 
 opt_design 
+![PR36](https://user-images.githubusercontent.com/2922836/72068047-6cf2b880-32e4-11ea-948f-cbef20f3d687.png)
 
-![PR38](https://user-images.githubusercontent.com/2922836/72068049-6d8b4f00-32e4-11ea-9755-2d9e40dedf09.png)
 
 place_design
-
-![PR39](https://user-images.githubusercontent.com/2922836/72068050-6d8b4f00-32e4-11ea-8d46-f0ce7f67782a.png)
+![PR37](https://user-images.githubusercontent.com/2922836/72068048-6d8b4f00-32e4-11ea-95c1-711547ec2fe4.png)
 
 route_design 
- 
-![PR40](https://user-images.githubusercontent.com/2922836/72068051-6e23e580-32e4-11ea-817e-54ab2e5516e3.png)
+ ![PR38](https://user-images.githubusercontent.com/2922836/72068049-6d8b4f00-32e4-11ea-9755-2d9e40dedf09.png)
+
+
 
 write_checkpoint add_pblock.dcp 
 
@@ -288,8 +289,10 @@ pr_verify -initial <path_to_file> -additional {<path_to_file> <path_to_file>}
 In the Tcl Console:
 
 pr_verify -initial sub_pblock.dcp -additional {add_pblock.dcp}
+![PR39](https://user-images.githubusercontent.com/2922836/72068050-6d8b4f00-32e4-11ea-8d46-f0ce7f67782a.png)
 
-![PR41](https://user-images.githubusercontent.com/2922836/72068052-6e23e580-32e4-11ea-87eb-874d0e5f06a1.png)![image](/uploads/68f2c138f0d0c5271ae1b5697f109f94/image.png) 
+
+
 
 Generate bitstreams:
 
@@ -309,11 +312,11 @@ Since PCAP will be used for partial reconfiguration later, you will need a bin f
 
 write_cfgmem -format BIN -interface SMAPx32 -disablebitswap -loadbit "up 0x0 add_pblock_0_partial.bit" -file add_pblock_0_partial 
 
-![image](/uploads/c2c4484b264856bcd1099cdbf5eef1bc/image.png)
+![PR40](https://user-images.githubusercontent.com/2922836/72068051-6e23e580-32e4-11ea-817e-54ab2e5516e3.png)
 
 write_cfgmem -format BIN -interface SMAPx32 -disablebitswap -loadbit "up 0x0 sub_pblock_0_partial.bit" -file sub_pblock_0_partial 
 
-![image](/uploads/1436969051c3b0feafd29ab3d8097ca0/image.png)
+![PR41](https://user-images.githubusercontent.com/2922836/72068052-6e23e580-32e4-11ea-87eb-874d0e5f06a1.png)
 
 
 To export the design select the "Export Hardware" option in the File menu. 
