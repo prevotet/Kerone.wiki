@@ -1,36 +1,35 @@
 Description for one reconfigurable partition and two reconfigurable modules:
 
-![image](/uploads/eee809e1264ebb5e028304763f3c6dcc/image.png)
+![PR1](https://user-images.githubusercontent.com/2922836/72067912-3d43b080-32e4-11ea-83b4-bd7777f0ca2f.png)
 
-![image](/uploads/267867e10eb8017d67ebdad01373a789/image.png)
+![PR2](https://user-images.githubusercontent.com/2922836/72067913-3d43b080-32e4-11ea-9f07-10409508702b.png)
 
 Select the Zedboard Zynq Evaluation and Development Kit in the Boards menu
 
-![image](/uploads/bb60c81d1155ac2908214cf593245c85/image.png)
+![PR3](https://user-images.githubusercontent.com/2922836/72067915-3d43b080-32e4-11ea-98ec-fac0e40058d4.png)
 
 Select 'Create Block Design' and Name your project and click OK.
 
-![image](/uploads/c4fcc04cfeb62694706ee162d273c5c5/image.png)
+![PR4](https://user-images.githubusercontent.com/2922836/72067917-3d43b080-32e4-11ea-804d-3a1f33115632.png)
 
 Press the '+' button to add IP:
 
-![image](/uploads/da112cb01e0aa18ae10a34e2aa73cf15/image.png)
+![PR5](https://user-images.githubusercontent.com/2922836/72067918-3ddc4700-32e4-11ea-8345-b07a03aa90e4.png)
 
 Select "ZYNQ7 Processing System" and double click to add it to your design:
 
-![image](/uploads/6534ac3289bb89ca52014331c94e7f81/image.png)
+![PR6](https://user-images.githubusercontent.com/2922836/72067919-3ddc4700-32e4-11ea-9a95-f90fb040e1be.png)
 
 Click the 'Run Block Automation' link. A pop-up will show and  select OK to continue:
 
-![image](/uploads/eee442209848546168600011ac76c172/image.png)
+![PR7](https://user-images.githubusercontent.com/2922836/72067920-3ddc4700-32e4-11ea-9d1a-1abe848c377d.png)
 
-![image](/uploads/c125a27a149c7051762cf88288beb9fa/image.png)
+![PR8](https://user-images.githubusercontent.com/2922836/72067922-3e74dd80-32e4-11ea-9d5d-7375256b12d8.png)
 
 Because we will connect AXI-DMA and Zynq through the HP interface, we have to change some configurations. Double click to view all of the settings within Zynq. Select the 'PS-PL Configuration' from the Page Navigator. Find the 'HP Slave AXI Interface' tree item, expand it, and check 'S AXI HP0 interface'. Click OK in the "Re-customize IP" dialog:
 
-![image](/uploads/78117fd2aa696eb52732a3da8d300eae/image.png)
-
-![image](/uploads/f16d71a9b7a90955966375bed9b875e6/image.png)
+![PR9](https://user-images.githubusercontent.com/2922836/72067923-3e74dd80-32e4-11ea-8857-48a0f5b07375.png)
+![PR10](https://user-images.githubusercontent.com/2922836/72067924-3e74dd80-32e4-11ea-8041-a68ddcdae533.png)
 
 # Add AXI-DMA
 
