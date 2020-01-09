@@ -11,3 +11,11 @@ The following tutorials deal with the implementation of Ker-ONE in the Zedboard 
 [[Basic Hardware Example for Ker-ONE implementation on the Zedboard]]
 
 [[Hardware Example with Partial Reconfiguration]]
+
+# Software Design
+
+[[Compiling Ker-ONE ]]
+
+[[Running/Debuggin Ker-ONE ?]]
+
+[[Porting an application on top of Ker-ONE]]
