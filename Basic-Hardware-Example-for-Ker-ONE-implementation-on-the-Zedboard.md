@@ -1,4 +1,5 @@
 ![HW1](https://user-images.githubusercontent.com/2922836/72065277-3023c300-32de-11ea-9018-ae1eeb411629.png)
+
 ![HW2](https://user-images.githubusercontent.com/2922836/72065278-3023c300-32de-11ea-8eec-b88e5b102f75.png)
 
 Select the Zedboard Zynq Evaluation and Development Kit in the Boards menu
@@ -15,6 +16,7 @@ A small pop up will show up asking you to name your design.  We will only have o
 The IPI block design is now open, and you can see a "Diagram" tab now appears within the Block Design view on the right side of the Vivado window.  Locate the small green advisory bar on the top of the Diagram tab.  We want to add the Zynq Processing System (PS) to our design, so we will click the 'Add IP' link within the advisory.
 
 ![HW6](https://user-images.githubusercontent.com/2922836/72065283-30bc5980-32de-11ea-956d-bd270d27ab73.png)
+
 When we click the Add IP link, we are presented with a list of available IP to be added to the design.  There are a large number, but we are only interested in one: "ZYNQ7 Processing System".  Find the Zynq PS within the list (it's in alphabetical order) and double click to add it to your design.
 
 Awesome.  We now have the PS within the IPI block.  You can double click to view all of the settings you are used to seeing within XPS.  Since we selected the Zedboard as our target, and Vivado is 'Board Aware', we do not need to change any of the configuration.  Here is what the window looks like though for your reference.  You can poke around and just click Cancel when you are done (as to not save any changes).
@@ -23,6 +25,7 @@ Once you click the 'Run Block Automation' link, you will see that two busses hav
 
 
 ![HW7](https://user-images.githubusercontent.com/2922836/72065284-30bc5980-32de-11ea-9ca5-9e0978314668.png)
+
 ![HW8](https://user-images.githubusercontent.com/2922836/72065285-30bc5980-32de-11ea-9ff3-960ca8a331f0.png)
 
 Now that we have the external IO connected, there is just a single other connection that we need to make.  (Note: there is a few different ways we can do this, but for simplicity I am doing it this way, more on AXI busses and connections in a later blog post).  We have a single AXI bus coming out of the PS (there are others, but we only have one configured here - a result of the 'board aware' configuration of the Zedboard), and we need to clock it with one of the four clocks that are produced via the PS.  On the right side of the PS IPI block you can see the 'FCLK_CLK0' signal - this is one of the four output clocks from the PS.  On the left side of the block you can see a 'M_AXI_GP0_ACLK' signal - this is the input clock for the single configured AXI bus on the PS.  There are a number of other signals/busses present, however we won't be using any of those for our base Zynq design.
@@ -33,8 +36,6 @@ Note: if the 'line tool' stays engaged after you make the connection, you can hi
 
 
 ![HW9](https://user-images.githubusercontent.com/2922836/72065286-3154f000-32de-11ea-9e5d-ada24a838498.png)
-
-
 
 In the Block Design sources, right click on design_1.bd and select Create HDL Wrapper, then Let Vivado manage wrapper and auto-update
 
@@ -91,6 +92,6 @@ To perform the synthesis, implementation and bitstream generation all at once cl
 
 To export the design select the "Export Hardware" option in the File menu. Make sure to select "Include Bitstream". 
 
-Launch the SDK by selecting the "Lauch SDK" option, again in the File menu.
+Launch the SDK by selecting the "Launch SDK" option, again in the File menu.
 
 This concludes the hardware design portion of this tutorial.
