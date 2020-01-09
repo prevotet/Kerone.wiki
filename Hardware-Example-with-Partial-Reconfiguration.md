@@ -29,6 +29,7 @@ Click the 'Run Block Automation' link. A pop-up will show and  select OK to cont
 Because we will connect AXI-DMA and Zynq through the HP interface, we have to change some configurations. Double click to view all of the settings within Zynq. Select the 'PS-PL Configuration' from the Page Navigator. Find the 'HP Slave AXI Interface' tree item, expand it, and check 'S AXI HP0 interface'. Click OK in the "Re-customize IP" dialog:
 
 ![PR9](https://user-images.githubusercontent.com/2922836/72067923-3e74dd80-32e4-11ea-8857-48a0f5b07375.png)
+
 ![PR10](https://user-images.githubusercontent.com/2922836/72067924-3e74dd80-32e4-11ea-8041-a68ddcdae533.png)
 
 # Add AXI-DMA
@@ -156,7 +157,6 @@ Then synthezising the whole design with the second module inserted(sub IP).
 
 ![PR27](https://user-images.githubusercontent.com/2922836/72068031-65cbaa80-32e4-11ea-855e-acdca51648c7.png)
 
-
 Open Synthesized Design — Reload
 
 ![PR28](https://user-images.githubusercontent.com/2922836/72068032-65cbaa80-32e4-11ea-8ba5-c1886e0f032c.png)
@@ -173,9 +173,8 @@ In the Tcl Console:
 write_checkpoint sub_full.dcp 
 
 write_checkpoint -cell design_1_i/sub_0 sub.dcp 
+
 ![PR28_2](https://user-images.githubusercontent.com/2922836/72069847-623a2280-32e8-11ea-9c69-d0ef62c61583.png)
-
-
 
 
 
@@ -186,6 +185,7 @@ Mark partition as reconfigurable using command:
 In the Tcl Console:
 
 set_property HD.RECONFIGURABLE 1 [get_cells design_1_i/sub_0] 
+
 ![PR29](https://user-images.githubusercontent.com/2922836/72068033-65cbaa80-32e4-11ea-92b6-051ebd33a459.png)
 
 Observe whether “don't touch” property is set for the cell
@@ -209,6 +209,7 @@ Run DRC check for reconfigurable partitions (since 2017.1 enable reconfiguration
 Tools > Report > Report DRC. Uncheck All Rules and then check Partial Reconfiguration to focus this report strictly on PR DRCs.
 
 ![PR32](https://user-images.githubusercontent.com/2922836/72068043-6bc18b80-32e4-11ea-91c8-0a9a85dcced3.png)
+
 ![PR33](https://user-images.githubusercontent.com/2922836/72068044-6c5a2200-32e4-11ea-9622-01b043d9edf1.png)
 
 
@@ -244,6 +245,7 @@ Lock the design by :
 In the Tcl Console:
 
 lock_design -level routing
+
 ![PR35](https://user-images.githubusercontent.com/2922836/72068046-6cf2b880-32e4-11ea-83f7-e16196d1fe8b.png)
 
 
@@ -269,14 +271,17 @@ a. read_checkpoint -cell design_1_i/sub_0 add.dcp
 
 b. 
 opt_design 
+
 ![PR36](https://user-images.githubusercontent.com/2922836/72068047-6cf2b880-32e4-11ea-948f-cbef20f3d687.png)
 
 
 place_design
+
 ![PR37](https://user-images.githubusercontent.com/2922836/72068048-6d8b4f00-32e4-11ea-95c1-711547ec2fe4.png)
 
 route_design 
- ![PR38](https://user-images.githubusercontent.com/2922836/72068049-6d8b4f00-32e4-11ea-9755-2d9e40dedf09.png)
+
+![PR38](https://user-images.githubusercontent.com/2922836/72068049-6d8b4f00-32e4-11ea-9755-2d9e40dedf09.png)
 
 
 
@@ -289,6 +294,7 @@ pr_verify -initial <path_to_file> -additional {<path_to_file> <path_to_file>}
 In the Tcl Console:
 
 pr_verify -initial sub_pblock.dcp -additional {add_pblock.dcp}
+
 ![PR39](https://user-images.githubusercontent.com/2922836/72068050-6d8b4f00-32e4-11ea-8d46-f0ce7f67782a.png)
 
 
