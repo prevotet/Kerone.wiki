@@ -141,7 +141,8 @@ write_checkpoint add_full.dcp
 
 write_checkpoint -cell design_1_i/add_0 add.dcp  
 
-![PR27](https://user-images.githubusercontent.com/2922836/72068031-65cbaa80-32e4-11ea-855e-acdca51648c7.png)
+![PR26_2](https://user-images.githubusercontent.com/2922836/72069846-61a18c00-32e8-11ea-8bd6-80e158296b8a.png)
+
 
 To configure one reconfigurable partition with two reconfigurable modules:
 
@@ -153,11 +154,13 @@ Then synthezising the whole design with the second module inserted(sub IP).
 
 [sub_int.zip](/uploads/16de570270ac79d3e221faf7a7002fcd/sub_int.zip)
 
-![PR28](https://user-images.githubusercontent.com/2922836/72068032-65cbaa80-32e4-11ea-8ba5-c1886e0f032c.png)
+![PR27](https://user-images.githubusercontent.com/2922836/72068031-65cbaa80-32e4-11ea-855e-acdca51648c7.png)
+
 
 Open Synthesized Design — Reload
 
-![PR29](https://user-images.githubusercontent.com/2922836/72068033-65cbaa80-32e4-11ea-92b6-051ebd33a459.png)
+![PR28](https://user-images.githubusercontent.com/2922836/72068032-65cbaa80-32e4-11ea-8ba5-c1886e0f032c.png)
+
 
 Note: there are only two modules(add/sub) here. If there are more than two modules, repeat the above two steps.
 
@@ -170,8 +173,11 @@ In the Tcl Console:
 write_checkpoint sub_full.dcp 
 
 write_checkpoint -cell design_1_i/sub_0 sub.dcp 
+![PR28_2](https://user-images.githubusercontent.com/2922836/72069847-623a2280-32e8-11ea-9c69-d0ef62c61583.png)
 
-![PR30](https://user-images.githubusercontent.com/2922836/72068034-66644100-32e4-11ea-801f-e4ab576f1fda.png)
+
+
+
 
 Mark partition as reconfigurable using command: 
 
@@ -180,7 +186,8 @@ Mark partition as reconfigurable using command:
 In the Tcl Console:
 
 set_property HD.RECONFIGURABLE 1 [get_cells design_1_i/sub_0] 
-
+![PR29](https://user-images.githubusercontent.com/2922836/72068033-65cbaa80-32e4-11ea-92b6-051ebd33a459.png)
+![PR30](https://user-images.githubusercontent.com/2922836/72068034-66644100-32e4-11ea-801f-e4ab576f1fda.png)
 ![PR31](https://user-images.githubusercontent.com/2922836/72068041-6bc18b80-32e4-11ea-9109-afbb217002be.png)
 
 Observe whether “don't touch” property is set for the cell
