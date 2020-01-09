@@ -84,8 +84,6 @@ Add the adder IP to the block design. From the Add IP dialog search for "add", y
 ![PR20](https://user-images.githubusercontent.com/2922836/72068011-5ea49c80-32e4-11ea-8d7e-d9944fc772d4.png)
 
 
-
-
 # Connect AXI DMA and the Adder IP
 
 Now that the design is properly configured it's time to connect all of them. As we said before, dma_in1 and dma_in2 will be connected to the input of the adder and dma_in3 will be connected to the output of the adder. Here we choose the stream interface. Move your mouse and select the M_AXIS_MM2S' of the dma_in1 , and then click the in1 of the adder. Do the same thing for dma_in2, dma_in3 and the adder.
@@ -93,23 +91,23 @@ You will notice after you select the output, the inputs on the left side of the 
 
 Note: if the 'line tool' stays engaged after you make the connection, you can hit 'ESC' on your keyboard to get out of the draw tool.
 
-![image](/uploads/11dfa3e8c6022611f6c1a5f7150e18dc/image.png)
+![PR21](https://user-images.githubusercontent.com/2922836/72068023-65331400-32e4-11ea-81c1-36f88c287476.png)
 
 Click the 'Run Block Automation' link, check all of them, and select OK to continue:
 
-![image](/uploads/cfaec3f19acee362185dc8fd6b1cff80/image.png)
+![PR22](https://user-images.githubusercontent.com/2922836/72068024-65331400-32e4-11ea-960c-81b06e4fd9d4.png)
 
 Do the same thing:
 
-![image](/uploads/b0275a978dad06c8123c2b82cf4eeecc/image.png)
+![PR23](https://user-images.githubusercontent.com/2922836/72068025-65331400-32e4-11ea-9563-535fe865003a.png)
 
 Now the final schematic should look like:
 
-![image](/uploads/5f1c1872182033be49d1b54e57db6589/image.png)
+![PR24](https://user-images.githubusercontent.com/2922836/72068026-65331400-32e4-11ea-93b4-a927884be2b3.png)
 
 The design can be checked for errors by clicking the "Validate Design" button:
 
-![image](/uploads/ad29f65c87aa3de4c5c2082b81224f03/image.png)
+![PR25](https://user-images.githubusercontent.com/2922836/72068027-65331400-32e4-11ea-9b2d-68623c1439ab.png)
 
 # Generate HDL Design Files
 
@@ -117,7 +115,7 @@ In the Sources tree right click the block design file and select "Generate Outpu
 
 Right click again and select "Create HDL Wrapper" this time. When prompted select "Let Vivado Manage Created Wrappers":
 
-![image](/uploads/3b5d508bb3aed1bd4c7ba6eeecc834cd/image.png)
+![PR26](https://user-images.githubusercontent.com/2922836/72068029-65331400-32e4-11ea-968a-c3ec35b6425c.png)
 
 # Synthesis
 
@@ -143,7 +141,7 @@ write_checkpoint add_full.dcp
 
 write_checkpoint -cell design_1_i/add_0 add.dcp  
 
-![image](/uploads/5ccea40dbb14e528192127cb02ca7330/image.png)
+![PR27](https://user-images.githubusercontent.com/2922836/72068031-65cbaa80-32e4-11ea-855e-acdca51648c7.png)
 
 To configure one reconfigurable partition with two reconfigurable modules:
 
@@ -155,11 +153,11 @@ Then synthezising the whole design with the second module inserted(sub IP).
 
 [sub_int.zip](/uploads/16de570270ac79d3e221faf7a7002fcd/sub_int.zip)
 
-![image](/uploads/7f7495b02b50f160457dd7284aded328/image.png)
+![PR28](https://user-images.githubusercontent.com/2922836/72068032-65cbaa80-32e4-11ea-8ba5-c1886e0f032c.png)
 
 Open Synthesized Design — Reload
 
-![image](/uploads/cd2a832bbd99023f47ee705d53a91128/image.png)
+![PR29](https://user-images.githubusercontent.com/2922836/72068033-65cbaa80-32e4-11ea-92b6-051ebd33a459.png)
 
 Note: there are only two modules(add/sub) here. If there are more than two modules, repeat the above two steps.
 
@@ -173,7 +171,7 @@ write_checkpoint sub_full.dcp
 
 write_checkpoint -cell design_1_i/sub_0 sub.dcp 
 
-![image](/uploads/1e6d1d2755492d1aeda5298cef14586c/image.png)
+![PR30](https://user-images.githubusercontent.com/2922836/72068034-66644100-32e4-11ea-801f-e4ab576f1fda.png)
 
 Mark partition as reconfigurable using command: 
 
@@ -183,11 +181,11 @@ In the Tcl Console:
 
 set_property HD.RECONFIGURABLE 1 [get_cells design_1_i/sub_0] 
 
-![image](/uploads/e05bd03f7ea5fa199dc2c07daf8f5d70/image.png)
+![PR31](https://user-images.githubusercontent.com/2922836/72068041-6bc18b80-32e4-11ea-9109-afbb217002be.png)
 
 Observe whether “don't touch” property is set for the cell
 
-![image](/uploads/5603e59337c64a49468baf31d0389310/image.png)
+![PR32](https://user-images.githubusercontent.com/2922836/72068043-6bc18b80-32e4-11ea-91c8-0a9a85dcced3.png)
 
 Now we are going to draw a pblock for the partition: we first create a floorplan to define the regions that will be partially reconfigured.
 
@@ -197,15 +195,15 @@ The General tab of the Pblock Properties pane can be used to add these if needed
 
 In the pblock Properties pane, select the checkbox for RESET_AFTER_RECONFIG. And enable snapping_mode to select on( automatically adjusts edges to align with legal boundaries).
 
-![image](/uploads/edee748b8a7a475cb63eefd272c2239b/image.png)
+![PR33](https://user-images.githubusercontent.com/2922836/72068044-6c5a2200-32e4-11ea-9622-01b043d9edf1.png)
 
 Run DRC check for reconfigurable partitions (since 2017.1 enable reconfiguration in the tools section and click convert) 
 
 Tools > Report > Report DRC. Uncheck All Rules and then check Partial Reconfiguration to focus this report strictly on PR DRCs.
 
-![image](/uploads/cc0979d291c0a1a9bbd4016cdeda5e0c/image.png)
-
-![image](/uploads/88175c64b54da416d4b7cf0f57abd4fb/image.png)
+![PR34](https://user-images.githubusercontent.com/2922836/72068045-6c5a2200-32e4-11ea-921f-3ccf255e5fa8.png)
+!
+[PR35](https://user-images.githubusercontent.com/2922836/72068046-6cf2b880-32e4-11ea-83f7-e16196d1fe8b.png)
 
 Optimize, place, and route the design by issuing the following commands (a):
 
@@ -217,7 +215,7 @@ place_design
 
 route_design
 
-![image](/uploads/d6a416f077a0be63b17f14a23dae1308/image.png)
+![PR36](https://user-images.githubusercontent.com/2922836/72068047-6cf2b880-32e4-11ea-948f-cbef20f3d687.png)
 
 Save checkpoint for the current module inserted using command (write_checkpoint  \<path_to_file>)
 
@@ -239,7 +237,7 @@ In the Tcl Console:
 
 lock_design -level routing
 
-![image](/uploads/b295e391e38477b1accebfc3bb976f1e/image.png)
+![PR37](https://user-images.githubusercontent.com/2922836/72068048-6d8b4f00-32e4-11ea-95c1-711547ec2fe4.png)
 
 Save new checkpoint:
 
@@ -264,15 +262,15 @@ a. read_checkpoint -cell design_1_i/sub_0 add.dcp
 b. 
 opt_design 
 
-![image](/uploads/6e95d7996c0e604d1cc8cad8671740cc/image.png)
+![PR38](https://user-images.githubusercontent.com/2922836/72068049-6d8b4f00-32e4-11ea-9755-2d9e40dedf09.png)
 
 place_design
 
-![image](/uploads/8b0b411889ec627f9687f3e12bdef8e8/image.png)
+![PR39](https://user-images.githubusercontent.com/2922836/72068050-6d8b4f00-32e4-11ea-8d46-f0ce7f67782a.png)
 
 route_design 
  
-![image](/uploads/c599bda1948b5a04a6814541df8cae35/image.png)
+![PR40](https://user-images.githubusercontent.com/2922836/72068051-6e23e580-32e4-11ea-817e-54ab2e5516e3.png)
 
 write_checkpoint add_pblock.dcp 
 
@@ -284,7 +282,7 @@ In the Tcl Console:
 
 pr_verify -initial sub_pblock.dcp -additional {add_pblock.dcp}
 
-![image](/uploads/68f2c138f0d0c5271ae1b5697f109f94/image.png) 
+![PR41](https://user-images.githubusercontent.com/2922836/72068052-6e23e580-32e4-11ea-87eb-874d0e5f06a1.png)![image](/uploads/68f2c138f0d0c5271ae1b5697f109f94/image.png) 
 
 Generate bitstreams:
 
