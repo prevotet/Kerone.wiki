@@ -320,7 +320,7 @@ write_cfgmem -format BIN -interface SMAPx32 -disablebitswap -loadbit "up 0x0 add
 
 ![PR40](https://user-images.githubusercontent.com/2922836/72068051-6e23e580-32e4-11ea-817e-54ab2e5516e3.png)
 
-write_cfgmem -format BIN -interface SMAPx32 -disablebitswap -loadbit "up 0x0 sub_pblock_0_partial.bit" -file sub_pblock_0_partial 
+``write_cfgmem -format BIN -interface SMAPx32 -disablebitswap -loadbit "up 0x0 sub_pblock_0_partial.bit" -file sub_pblock_0_partial`` 
 
 ![PR41](https://user-images.githubusercontent.com/2922836/72068052-6e23e580-32e4-11ea-87eb-874d0e5f06a1.png)
 
