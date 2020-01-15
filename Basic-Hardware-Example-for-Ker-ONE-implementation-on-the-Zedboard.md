@@ -62,18 +62,19 @@ Add two AXI Timer to the block design. This can be done in a similar fashion as 
 ![HW13](https://user-images.githubusercontent.com/2922836/72065290-31ed8680-32de-11ea-8167-f2a0db33e97b.png)
 
 Connection automation, available from the highlighted green bar, can be used to connect the timers automatically. 
+
 ![HW14](https://user-images.githubusercontent.com/2922836/72065291-31ed8680-32de-11ea-94bb-b86849bdce4c.png)
 
 The timers should now be connected to the Zynq block via a new AXI Interconnect automatically added by the connection automation design assistance. You may notice that a reset processing system is also part of the design now. 
 
 
 ![HW15](https://user-images.githubusercontent.com/2922836/72065292-31ed8680-32de-11ea-9488-0af6f6ec5fe1.png)
+
 Connection automation also automatically assigns address ranges to the peripheral being connected. You can consult the resulting address map in the "Address Editor" pane of the block diagram editor.
 
 ![HW16](https://user-images.githubusercontent.com/2922836/72065293-31ed8680-32de-11ea-89ff-bf4c06878c30.png)
 
 Add a single "Concat" block instance from the "Add IP" dialog. This block can be used to aggregate the interrupt signals routed to the PS. The output of this block should be connected to the IRQ_F2P[0:0] port of the Zynq block. Then the interrupt line of axi_timer_0 connected to pin 0 of the Concat block. The same should be done to axi_timer_1 and connected to pin 1 of the Concat block. The final schematic should look like 
-
 
 
 ![HW17](https://user-images.githubusercontent.com/2922836/72065295-32861d00-32de-11ea-901b-94c52807d26c.png)
