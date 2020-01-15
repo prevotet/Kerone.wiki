@@ -1,3 +1,15 @@
+The purpose of this tutorial is to implement a simple hardware example capable of managing two HW IPS (i.e   an adder and a subtracter) located in the same position in the FPGA PL part.
+
+The following describes the different steps that need to be followed to obtain the bistream files to be downloaded in the FPGA.
+
+
+
+
+
+
+
+
+
 Description for one reconfigurable partition and two reconfigurable modules:
 
 ![PR1](https://user-images.githubusercontent.com/2922836/72067912-3d43b080-32e4-11ea-83b4-bd7777f0ca2f.png)
