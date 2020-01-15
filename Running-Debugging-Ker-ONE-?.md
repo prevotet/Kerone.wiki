@@ -2,6 +2,10 @@
 
 Before to use u-boot, you need to download the Xilinx u-boot and compile it for the zedboard as described [here](installing-sofware-tools-for-zynq). 
 
+This step can be skipped since the u-boot.elf file is already available in the repository under Tools/u-boot
+
+
+
 # Running u-boot
 
 In order to run u-boot from SDK, go to Debug Configuration and create a new System Debugger Application as on the next figure:
