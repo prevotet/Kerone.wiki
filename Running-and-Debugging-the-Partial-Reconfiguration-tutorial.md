@@ -1,8 +1,42 @@
-# Installing and Compiling u-boot
+# Pre-Requirements (Installing and Compiling u-boot)
 
 Before to use u-boot, you need to download the Xilinx u-boot and compile it for the zedboard as described [here](installing-sofware-tools-for-zynq). 
 
 This step can be skipped since the u-boot.elf file is already available in the repository under Tools/u-boot
+
+In the following, we assume that our working directory is the d:\PR_Tutorial.
+
+In the Xilinx SDK tool, select a workspace. In this example, the workspace is located in d:\PR_tutorial\workspace
+
+![PR_soft2](https://user-images.githubusercontent.com/2922836/72534284-d8093580-3876-11ea-8eaa-e91b2da395dd.png)
+
+Create a new project by selecting File->new->Other->Xilinx->hardware Platform Specification
+
+Select HW_Zedboard as a project name and provide the link to the .hdf file that has been obtained in Vivado. If you don't have it you can use the one located in the repository under the doc/TutorialFiles/PartialReconfiguration/HW folder.
+
+
+
+![PR_soft3](https://user-images.githubusercontent.com/2922836/72534285-d8093580-3876-11ea-9b5d-82fafff9e66f.png)
+![PR_soft4](https://user-images.githubusercontent.com/2922836/72534288-d8a1cc00-3876-11ea-9167-fbaf9801b0d8.png)
+![PR_soft5](https://user-images.githubusercontent.com/2922836/72534289-d8a1cc00-3876-11ea-9f49-ecb1e27f9696.png)
+![PR_soft6](https://user-images.githubusercontent.com/2922836/72534290-d8a1cc00-3876-11ea-8947-6eb36d731b7c.png)
+![PR_soft1](https://user-images.githubusercontent.com/2922836/72534291-d8a1cc00-3876-11ea-8f5e-fc9c6ec7f434.png)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
