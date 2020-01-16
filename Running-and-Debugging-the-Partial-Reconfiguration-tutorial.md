@@ -36,91 +36,47 @@ In the Application sub-menu,
 
 Select the first core (ps7_cortexa9_0) to run u-boot
 
-In order to run Kerone on top of the cortexa9, we need to connect the zedboard to the PC and make sure we can communicate with it via the serial port.
-
-launch putty and make sure that connection settings are correct. In this example, the COM15 port is used to communicate with the board :
-
 ![PR_soft4](https://user-images.githubusercontent.com/2922836/72534288-d8a1cc00-3876-11ea-9167-fbaf9801b0d8.png)
 
+In order to run Kerone on top of the cortexa9, we need to connect the zedboard to the PC and make sure we can communicate with it via the serial port. Make sure that the jumpers of the zedboard are set to the right configurations. The picture below shows the settings.
 
+![running4](https://user-images.githubusercontent.com/2922836/72535895-975eeb80-3879-11ea-9144-9679fce88900.jpg)
 
-
+Launch putty and make sure that connection settings are correct. In this example, the COM15 port is used to communicate with the board :
 
 ![PR_soft5](https://user-images.githubusercontent.com/2922836/72534289-d8a1cc00-3876-11ea-9f49-ecb1e27f9696.png)
+
+To run u-boot , select Debug in the Debug configurations menu.
+
+After a few seconds, the result should be as follows:
+
 ![PR_soft6](https://user-images.githubusercontent.com/2922836/72534290-d8a1cc00-3876-11ea-8947-6eb36d731b7c.png)
 
 
+# Download the add.bin file at the address 0x2003000. This file is normally located in the checkpoint folder of the hardware project (or is available here)
+
+``dow -data add.bin 0x2003000``
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-# Running u-boot
-
-In order to run u-boot from SDK, go to Debug Configuration and create a new System Debugger Application as on the next figure:
-
-![running1](https://user-images.githubusercontent.com/2922836/72137093-7afb1480-338a-11ea-92e3-28f8e59a9b89.png)
-
-In the application tab, select the first core in the summary panel.
-
-Provide the name of your project : u-boot
-
-In the Application field, give the path your u-boot.elf file that you have generated during the step [here](installing-sofware-tools-for-zynq).
-
-![running2](https://user-images.githubusercontent.com/2922836/72137094-7afb1480-338a-11ea-81b6-30ff7a19092c.png)
-
-In the Symbol Files Tab, add the symbol file path for debug purposes. The inclusion of the kerone.elf file makes it possible to access the source C + ASM code of the kernel for debug purposes. It is also possible to add the user.elf file if the user part of the kernel is to be debugged too.
-
-![running3](https://user-images.githubusercontent.com/2922836/72137095-7afb1480-338a-11ea-8dd9-23b1f9e05afb.png)
-Click Apply and close
-
-# Launching the Ker-one 
- 
-Before launching Ker-one and debug through the jtag interface, make sure that the jumpers of the zedboard are set to the right configurations. The picture below shows the settings.
-
-![running4](https://user-images.githubusercontent.com/2922836/72137096-7afb1480-338a-11ea-8513-1518d74c22ab.jpg)
-
-1.  Launch the TERA TERM tool to display messages coming from the serial port. (New Connection -> Serial -> Port COMx)
-
-2.  Click on Debug-Configuration and select u-boot. 
-
-3. Click on Debug
-
-Once u-boot is launched from SDK, the following messages should be displayed in the tera-term window:
-
-![running5](https://user-images.githubusercontent.com/2922836/72137097-7b93ab00-338a-11ea-9149-92168c19888d.png)
-
-# Launching Ker-one from SD CARD
+# Launching Ker-one  kernel + the user app file from the SD CARD
 
 In this part, we will download the kernel directly in u-boot and execute it (and debug it) from the command line.
 
-In order to download the kernel from SD CARD, make sure that the kerone.elf file is stored on the SD card.  
+In order to download the kernel from SD CARD, make sure that the kerone.elf + user.elf file are stored on the SD card.  
 
 
 at the u-boot prompt, type:
-
 ```
 mmcinfo
 fatload mmc 0 0x0 kerone.elf
+fatload mmc 0 0x180B000 user.elf
 dcache off
 icache off
 bootelf -p 0x0 
 ```
-To download the `user.elf` file to Ker-one, add the following command: 
-```fatload mmc 0 0x180B000 user.elf```
+
+and everything should work nicely !
+
 
 
 # Launching the Ker-one kernel from the Network via tftp
