@@ -53,7 +53,7 @@ After a few seconds, the result should be as follows:
 ![PR_soft6](https://user-images.githubusercontent.com/2922836/72534290-d8a1cc00-3876-11ea-8947-6eb36d731b7c.png)
 
 
-# Download the add.bin file at the address 0x2003000. This file is normally located in the checkpoint folder of the hardware project (or is available here)
+Download the add.bin file at the address 0x2003000. This file is normally located in the checkpoint folder of the hardware project (or is available here)
 
 ``dow -data add.bin 0x2003000``
 
@@ -79,7 +79,7 @@ and everything should work nicely !
 
 
 
-# Launching the Ker-one kernel from the Network via tftp
+# (Alternative) Launching the Ker-one kernel from the Network via tftp
 
 1. Prepare a tftp server that will run as a server on your host (For example tfpd64)
 
