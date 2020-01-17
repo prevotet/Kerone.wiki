@@ -316,19 +316,19 @@ Generate bitstreams:
 
 In the Tcl Console:
 
-open_checkpoint sub_pblock.dcp 
+``open_checkpoint sub_pblock.dcp 
 
-write_bitstream -file sub.bit
+write_bitstream -file sub.bit``
 
 Then, two bitstream files will be generated:  a full bitstream file and a partial bitstream file. Do the same to the adder IP. 
 
-open_checkpoint add_pblock.dcp 
+``open_checkpoint add_pblock.dcp 
 
-write_bitstream -file add.bit
+write_bitstream -file add.bit``
 
 Since PCAP will be used for partial reconfiguration later, you will need a bin file, do the following:
 
-write_cfgmem -format BIN -interface SMAPx32 -disablebitswap -loadbit "up 0x0 add_pblock_0_partial.bit" -file add_pblock_0_partial 
+``write_cfgmem -format BIN -interface SMAPx32 -disablebitswap -loadbit "up 0x0 add_pblock_0_partial.bit" -file add_pblock_0_partial``
 
 ![PR40](https://user-images.githubusercontent.com/2922836/72068051-6e23e580-32e4-11ea-817e-54ab2e5516e3.png)
 
