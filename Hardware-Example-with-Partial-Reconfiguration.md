@@ -305,7 +305,7 @@ pr_verify -initial <path_to_file> -additional {<path_to_file> <path_to_file>}
 
 In the Tcl Console:
 
-pr_verify -initial sub_pblock.dcp -additional {add_pblock.dcp}
+``pr_verify -initial sub_pblock.dcp -additional {add_pblock.dcp}``
 
 ![PR39](https://user-images.githubusercontent.com/2922836/72068050-6d8b4f00-32e4-11ea-8d46-f0ce7f67782a.png)
 
@@ -325,7 +325,6 @@ Then, two bitstream files will be generated:  a full bitstream file and a partia
 
 ```
 add_pblock.dcp 
-
 write_bitstream -file add.bit
 ```
 
