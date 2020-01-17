@@ -1,4 +1,4 @@
-The purpose of this tutorial is to implement a simple hardware example capable of managing two HW IPS (i.e   an adder and a subtracter) located in the same position in the FPGA PL part.
+ The purpose of this tutorial is to implement a simple hardware example capable of managing two HW IPS (i.e   an adder and a subtracter) located in the same position in the FPGA PL part.
 
 The following describes the different steps that need to be followed to obtain the bistream files to be downloaded in the FPGA.
 
@@ -322,7 +322,7 @@ write_bitstream -file sub.bit``
 
 Then, two bitstream files will be generated:  a full bitstream file and a partial bitstream file. Do the same to the adder IP. 
 
-``open_checkpoint add_pblock.dcp\
+``open_checkpoint add_pblock.dcp \
 write_bitstream -file add.bit``
 
 Since PCAP will be used for partial reconfiguration later, you will need a bin file, do the following:
