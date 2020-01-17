@@ -322,8 +322,9 @@ write_bitstream -file sub.bit``
 
 Then, two bitstream files will be generated:  a full bitstream file and a partial bitstream file. Do the same to the adder IP. 
 
-``open_checkpoint add_pblock.dcp \
-write_bitstream -file add.bit``
+```open_checkpoint add_pblock.dcp 
+
+write_bitstream -file add.bit```
 
 Since PCAP will be used for partial reconfiguration later, you will need a bin file, do the following:
 
