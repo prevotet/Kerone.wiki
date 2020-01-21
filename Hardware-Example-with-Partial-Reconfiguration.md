@@ -3,12 +3,13 @@
 The following describes the different steps that need to be followed to obtain the bistream files to be downloaded in the FPGA.
 
 
+If you don't want to follow all the steps, you can run the following script that performs the full tutorial automatically. 
+[pr.zip](https://github.com/prevotet/Kerone/files/4091740/pr.zip)
 
+In order to do that, uncompress the archive, set the Project Name, Project Path, and IP_PATH corresponding to your configuration and type 
+`` source pr.tcl`` in the vivado TCl shell window.
 
-
-
-
-
+you can also follow these steps:
 
 Description for one reconfigurable partition and two reconfigurable modules:
 
