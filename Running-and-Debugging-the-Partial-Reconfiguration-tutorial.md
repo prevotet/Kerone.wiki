@@ -55,7 +55,9 @@ After a few seconds, the result should be as follows:
 
 Download the add.bin file at the address 0x2003000. This file is normally located in the checkpoint folder of the hardware project (or is available here)
 
-``dow -data add.bin 0x2003000``
+``dow -data add.bin 0x2001000``
+
+``dow -data sub.bin 0x2003000``
 
 
 # Launching Ker-one  kernel + the user app file from the SD CARD
