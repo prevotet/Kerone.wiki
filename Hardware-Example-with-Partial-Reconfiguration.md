@@ -166,7 +166,8 @@ The module is provided in the following zip file and the same previous steps (th
 
 Then synthezising the whole design with the second module inserted(sub IP).
 
-[sub_int.zip](/uploads/16de570270ac79d3e221faf7a7002fcd/sub_int.zip)
+[sub_int.zip](https://github.com/prevotet/Kerone/files/4260407/sub_int.zip)
+
 
 ![PR27](https://user-images.githubusercontent.com/2922836/72068031-65cbaa80-32e4-11ea-855e-acdca51648c7.png)
 
