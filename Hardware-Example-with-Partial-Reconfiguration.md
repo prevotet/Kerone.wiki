@@ -81,7 +81,7 @@ Click OK in the "Re-customize IP" dialog:
 
 Now that the AXI-DMAs are properly configured, it's time to add an adder IP. If you are not familiar with VHDL to compile an adder IP, do not worry, we will provide you with one.
 
-[add_int.zip](/uploads/e19a7bbe8e72c18f3cd209dc88640ce7/add_int.zip)
+[add_int.zip](https://github.com/prevotet/Kerone/files/4260399/add_int.zip)
 
 Now that you can add the adder to your design. You will see Settings item in the Flow Navigator on the left side of the window. A pop-up will show and find the IP tree item, expand it, and select 'Respository':
 
